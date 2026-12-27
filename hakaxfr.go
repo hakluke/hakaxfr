@@ -54,6 +54,7 @@ func AXFR(serverAddr string, work chan string, wg *sync.WaitGroup) {
 			in, err := tr.In(m, s+":53")
 			if err != nil {
 				log.Println("Error querying NS:", err)
+				continue
 			}
 			for ex := range in {
 				for _, a := range ex.RR {
